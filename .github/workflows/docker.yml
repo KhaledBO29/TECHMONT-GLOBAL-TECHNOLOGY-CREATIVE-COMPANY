@@ -1,0 +1,25 @@
+name: Docker
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: production
+          push: false
+          tags: techmont:ci
+          load: true
+      - run: docker run -d --name techmont-smoke -p 4200:4200 techmont:ci
+      - run: |
+          for i in $(seq 1 30); do curl -fsS http://localhost:4200/ && exit 0; sleep 2; done
+          docker logs techmont-smoke
+          exit 1
