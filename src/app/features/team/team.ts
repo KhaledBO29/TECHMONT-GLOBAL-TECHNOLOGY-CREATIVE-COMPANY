@@ -61,6 +61,9 @@ import { teamFilters, teamMembers } from './team-data';
               <span class="eyebrow">CO-FOUNDER</span>
               <h3>{{ member.name }}</h3>
               <strong>{{ member.role }}</strong>
+              @if (member.institution) {
+                <p class="member-institution">{{ member.institution }}</p>
+              }
               <p>{{ member.bio }}</p>
               <div class="tag-list">
                 @for (skill of member.specialties.slice(0, 4); track skill) {
@@ -110,7 +113,8 @@ import { teamFilters, teamMembers } from './team-data';
         <label class="team-search"
           ><span class="visually-hidden">Search team</span
           ><input
-            [(ngModel)]="query"
+            [ngModel]="query()"
+            (ngModelChange)="query.set($event)"
             [placeholder]="
               spanish() ? 'Buscar por nombre o especialidad' : 'Search name or specialty'
             "
@@ -136,6 +140,9 @@ import { teamFilters, teamMembers } from './team-data';
                 }
               </h3>
               <strong>{{ member.role }}</strong>
+              @if (member.institution) {
+                <p class="member-institution">{{ member.institution }}</p>
+              }
               <div class="tag-list">
                 @for (skill of member.specialties.slice(0, 4); track skill) {
                   <span>{{ skill }}</span>
@@ -204,17 +211,18 @@ export class TeamDirectory {
   readonly filters = teamFilters;
   readonly founders = teamMembers.filter((member) => member.founder);
   readonly activeFilter = signal('Todos');
-  query = '';
+  readonly query = signal('');
   spanish(): boolean {
     return this.i18n.locale() !== 'en';
   }
   readonly visibleMembers = computed(() => {
     const filter = this.activeFilter();
-    const query = this.query.trim().toLocaleLowerCase();
+    const query = this.query().trim().toLocaleLowerCase();
     return teamMembers.filter((member) => {
       const matchesFilter =
         filter === 'Todos' ||
         member.group === filter ||
+        member.departments?.includes(filter) ||
         (filter === 'Arquitectura' &&
           member.specialties.some((skill) => skill.toLowerCase().includes('arquitectura'))) ||
         (filter === 'Mobile' &&

@@ -7,6 +7,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 ### Changed
 
 - Added the bilingual About experience with equal co-founder cards, a searchable and filterable 15-person team directory, and individual member routes.
+- Corrected Sebastián Benavides Vela's mechatronics role and Juan Burbano's electrical engineering role. Added Full-Stack departments and Universidad Cooperativa affiliations for the owner-confirmed members.
 - Applied the official TECHMONT palette throughout shared interface styles.
 - Added bilingual homepage sections for the three company pillars and nine authorized project summaries.
 

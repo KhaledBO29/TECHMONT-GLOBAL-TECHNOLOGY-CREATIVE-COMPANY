@@ -21,6 +21,9 @@ import { teamMembers } from './team-data';
               }
             </h1>
             <p class="inner-lead">{{ member.role }}</p>
+            @if (member.institution) {
+              <p class="member-institution">{{ member.institution }}</p>
+            }
             <p class="profile-bio">{{ member.bio }}</p>
             <div class="tag-list">
               @for (skill of member.specialties; track skill) {
