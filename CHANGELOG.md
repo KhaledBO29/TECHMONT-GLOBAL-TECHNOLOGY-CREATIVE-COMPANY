@@ -6,6 +6,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Changed
 
+- Added the bilingual About experience with equal co-founder cards, a searchable and filterable 15-person team directory, and individual member routes.
 - Applied the official TECHMONT palette throughout shared interface styles.
 - Added bilingual homepage sections for the three company pillars and nine authorized project summaries.
 

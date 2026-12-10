@@ -17,8 +17,8 @@ Source of truth: the two owner-supplied master prompts. Status is conservative; 
 
 ## Phase 3 - People
 
-- [ ] Two cofounder profiles at equal visual hierarchy - PENDING
-- [ ] Fifteen authorized profiles, department filters and individual routes - PENDING
+- [x] Two cofounder profiles at equal visual hierarchy - IMPLEMENTED
+- [x] Fifteen authorized profiles, department filters and individual routes - IMPLEMENTED (portrait and social links remain unprovided)
 - [ ] Editable profile content - PENDING
 
 ## Phase 4 - Work and products
@@ -37,15 +37,15 @@ Source of truth: the two owner-supplied master prompts. Status is conservative; 
 ## Phase 6 - Validation
 
 - [ ] Visual review at desktop, tablet and mobile widths - PENDING
-- [ ] Route, interaction, form, accessibility, security and production checks - IN PROGRESS (typecheck, lint, formatting, production build and 1 unit test and 3 server tests pass for current changes)
+- [ ] Route, interaction, form, accessibility, security and production checks - IN PROGRESS (typecheck, lint, production build, 1 unit test, 3 server tests and 2 end-to-end tests pass; full formatting check has pre-existing failures in unrelated files)
 
 ## Phase 7 - GitHub
 
 - [x] Feature branch and commits published - VERIFIED
 - [x] Draft PR #1 opened toward develop - VERIFIED
-- [x] Latest implementation updates pushed - VERIFIED (commit f1253a2; remote branch updated)
+- [ ] Latest team-directory implementation pushed - PENDING
 - [ ] Merge after required checks and review - PENDING
 
 ## Next implementation task
 
-Build the authorized team directory and equal-hierarchy founder profiles. Follow with a project directory and project detail routes. Continue with persistent backend and admin after selecting a secure, deployable data provider; no credentials or database project are present in the workspace.
+Build the project directory and detail routes, then implement the five service division pages. The named reference ZIP was not present in the supplied files, so page-level comparison is limited to the provided screenshots and written prompt. Continue with persistent backend and admin after selecting a secure, deployable data provider.

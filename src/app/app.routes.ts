@@ -6,13 +6,23 @@ const section = (path: string) => ({
 });
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
-  section('about'),
+  {
+    path: 'about',
+    loadComponent: () => import('./features/team/team').then((m) => m.TeamDirectory),
+  },
+  {
+    path: 'team',
+    loadComponent: () => import('./features/team/team').then((m) => m.TeamDirectory),
+  },
+  {
+    path: 'team/:slug',
+    loadComponent: () => import('./features/team/profile').then((m) => m.TeamProfile),
+  },
   section('engineering'),
   section('creative'),
   section('studios'),
   section('labs'),
   section('projects'),
-  section('team'),
   section('insights'),
   section('careers'),
   {
