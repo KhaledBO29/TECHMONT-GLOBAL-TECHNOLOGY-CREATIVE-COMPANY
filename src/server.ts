@@ -11,7 +11,14 @@ import { sendContact } from './server/contact';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const additionalHosts =
+  process.env['NG_ALLOWED_HOSTS']
+    ?.split(',')
+    .map((host) => host.trim())
+    .filter(Boolean) ?? [];
+const angularApp = new AngularNodeAppEngine({
+  allowedHosts: ['localhost', '127.0.0.1', '*.vercel.app', ...additionalHosts],
+});
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
