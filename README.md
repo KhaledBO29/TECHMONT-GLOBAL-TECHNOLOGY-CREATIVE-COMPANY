@@ -68,6 +68,7 @@ npm run format:check
 npm run lint
 npm run typecheck
 npm run test:unit
+npm run test:server
 npm run test:e2e
 npm run build
 npm audit --audit-level=high
