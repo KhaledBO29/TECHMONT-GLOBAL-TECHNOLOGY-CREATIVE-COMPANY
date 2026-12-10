@@ -115,6 +115,59 @@ import { I18nService } from '../../core/i18n.service';
         >
       </div>
     </section>
+    <section class="pillars section-pad" aria-labelledby="pillars-title">
+      <div class="section-heading">
+        <p class="eyebrow">
+          {{
+            i18n.locale() === 'en' ? 'THREE CONNECTED DISCIPLINES' : 'TRES DISCIPLINAS CONECTADAS'
+          }}
+        </p>
+        <h2 id="pillars-title">
+          {{
+            i18n.locale() === 'en'
+              ? 'One vision, three ways to make it real.'
+              : 'Una visión, tres formas de hacerla realidad.'
+          }}
+        </h2>
+      </div>
+      <div class="pillar-grid">
+        @for (pillar of pillars; track pillar.number) {
+          <a class="pillar-card" [routerLink]="pillar.route">
+            <span class="service-number">{{ pillar.number }} / 03</span>
+            <span class="pillar-mark" aria-hidden="true">{{ pillar.mark }}</span>
+            <h3>{{ i18n.locale() === 'en' ? pillar.title[0] : pillar.title[1] }}</h3>
+            <p>{{ i18n.locale() === 'en' ? pillar.copy[0] : pillar.copy[1] }}</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
+    </section>
+    <section class="selected-work section-pad" aria-labelledby="work-title">
+      <div class="work-heading">
+        <div class="section-heading">
+          <p class="eyebrow">
+            {{ i18n.locale() === 'en' ? 'SELECTED WORK' : 'PROYECTOS SELECCIONADOS' }}
+          </p>
+          <h2 id="work-title">
+            {{ i18n.locale() === 'en' ? 'Engineering in action.' : 'Ingeniería en acción.' }}
+          </h2>
+        </div>
+        <a class="text-link" routerLink="/projects"
+          >{{ i18n.locale() === 'en' ? 'Explore projects' : 'Explorar proyectos' }} ↗</a
+        >
+      </div>
+      <div class="work-grid">
+        @for (project of projects; track project.name) {
+          <article class="work-card">
+            <span class="service-number">{{
+              project.category[i18n.locale() === 'en' ? 0 : 1]
+            }}</span>
+            <h3>{{ project.name }}</h3>
+            <p>{{ i18n.locale() === 'en' ? project.copy[0] : project.copy[1] }}</p>
+          </article>
+        }
+      </div>
+    </section>
     <section class="statement section-pad">
       <p class="eyebrow">
         {{ i18n.locale() === 'en' ? 'OUR PERSPECTIVE' : 'NUESTRA PERSPECTIVA' }}
@@ -144,4 +197,110 @@ import { I18nService } from '../../core/i18n.service';
 })
 export class Home {
   readonly i18n = inject(I18nService);
+  readonly pillars = [
+    {
+      number: '01',
+      mark: '⌘',
+      route: '/engineering',
+      title: ['Software engineering & full stack', 'Ingeniería de software & full stack'],
+      copy: [
+        'Software architecture, applications and digital products designed around real needs.',
+        'Arquitectura de software, aplicaciones y productos digitales diseñados para necesidades reales.',
+      ],
+    },
+    {
+      number: '02',
+      mark: '✳',
+      route: '/creative',
+      title: ['Design, UI/UX & branding', 'Diseño, UI/UX & branding'],
+      copy: [
+        'Identity systems and digital experiences shaped by strategy and art direction.',
+        'Sistemas de identidad y experiencias digitales guiados por estrategia y dirección de arte.',
+      ],
+    },
+    {
+      number: '03',
+      mark: '◉',
+      route: '/studios',
+      title: ['Photography & audiovisual', 'Fotografía & producción audiovisual'],
+      copy: [
+        'Commercial photography and moving image produced with a clear point of view.',
+        'Fotografía comercial e imagen en movimiento producidas con una mirada clara.',
+      ],
+    },
+  ];
+  readonly projects = [
+    {
+      name: 'ORVIA',
+      category: ['Enterprise software', 'Software empresarial'],
+      copy: [
+        'A modular business operations and accounting platform for the corporate and construction sectors.',
+        'Plataforma modular de gestión operativa y contable para los sectores corporativo y de construcción.',
+      ],
+    },
+    {
+      name: 'MOISAICE JM',
+      category: ['3D commerce', 'Comercio 3D'],
+      copy: [
+        'A luxury jewelry commerce concept combining interactive 3D, virtual try-on and multi-currency quoting.',
+        'Propuesta de comercio de joyería de lujo con 3D interactivo, prueba virtual y cotización multidivisa.',
+      ],
+    },
+    {
+      name: 'BEMONT',
+      category: ['Brand & commerce', 'Marca & comercio'],
+      copy: [
+        'A streetwear brand ecosystem connecting identity, product, e-commerce and audiovisual production.',
+        'Ecosistema streetwear que conecta identidad, producto, e-commerce y producción audiovisual.',
+      ],
+    },
+    {
+      name: 'CREMA CREW',
+      category: ['Interactive retail', 'Retail interactivo'],
+      copy: [
+        'An interactive fashion commerce experience with virtual try-on and a 2D avatar room.',
+        'Experiencia de comercio de moda interactiva con probador virtual y sala de avatar 2D.',
+      ],
+    },
+    {
+      name: 'LABIA AI',
+      category: ['Product lab · AI', 'Product lab · IA'],
+      copy: [
+        'A multimodal AI product concept for contextual analysis and tailored recommendations.',
+        'Concepto de producto de IA multimodal para análisis contextual y recomendaciones adaptadas.',
+      ],
+    },
+    {
+      name: 'PISTAGO',
+      category: ['Mobile commerce', 'Comercio móvil'],
+      copy: [
+        'A mobile ordering and payment experience for nightlife venues.',
+        'Experiencia móvil de pedidos y pagos para establecimientos de entretenimiento nocturno.',
+      ],
+    },
+    {
+      name: 'FASHIONKH29',
+      category: ['Computer vision', 'Visión artificial'],
+      copy: [
+        'An experimental virtual garment fitting project exploring pose and image processing.',
+        'Proyecto experimental de prueba virtual de prendas que explora pose y procesamiento de imágenes.',
+      ],
+    },
+    {
+      name: 'GRAFYAPI',
+      category: ['3D visualization', 'Visualización 3D'],
+      copy: [
+        'An interactive 3D visualization project for mathematical functions of two variables.',
+        'Proyecto de visualización 3D interactiva para funciones matemáticas de dos variables.',
+      ],
+    },
+    {
+      name: 'ZETIPLAN',
+      category: ['Scheduling software', 'Software de horarios'],
+      copy: [
+        'A digital project focused on schedule management and organization.',
+        'Proyecto digital enfocado en la gestión y organización de horarios.',
+      ],
+    },
+  ];
 }
