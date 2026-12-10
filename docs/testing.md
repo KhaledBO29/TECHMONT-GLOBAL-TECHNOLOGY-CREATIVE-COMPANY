@@ -1,0 +1,3 @@
+# Testing strategy
+
+Unit tests verify state and validation behavior. Playwright covers navigation, language switching and contact input. Production build verifies TypeScript, Angular templates, SSR bundling and prerender routes. A production smoke test should request `/`, `/engineering`, and `/contact`. Accessibility reviews should include keyboard navigation, focus, semantics and contrast at mobile and desktop widths. CI runs formatting, lint, type checking, unit tests, build, audit and Docker smoke build. Keep a target of at least 80% coverage for meaningful business logic as it grows; avoid tests written only to increase a percentage.
